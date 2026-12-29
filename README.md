@@ -2,7 +2,7 @@
 
 Repository setup for **Rento** — a rental homes web platform where owners list homes and tenants search, request, and manage rentals.
 
-No application code has been written yet. See [docs/blueprint.md](docs/blueprint.md) for the single-source-of-truth project blueprint, architecture, data model, business rules, and phase plan (starting at Phase 0).
+No full application features have been implemented yet. Phase 0 frontend foundation lives in [frontend/](frontend/README.md); backend (`/backend`) is owned on the collaborator's branch. See [docs/blueprint.md](docs/blueprint.md) for the single-source-of-truth project blueprint, architecture, data model, business rules, and phase plan (starting at Phase 0).
 
 ## Collaboration & Branching Workflow
 
