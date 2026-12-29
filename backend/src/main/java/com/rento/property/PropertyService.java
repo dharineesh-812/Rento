@@ -5,9 +5,13 @@ import com.rento.api.error.ApiException;
 import com.rento.auth.AuthenticatedUser;
 import com.rento.user.UserRole;
 import java.util.List;
+import java.util.Set;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,17 +53,50 @@ public class PropertyService {
         return PropertyResponse.from(saved, List.of());
     }
 
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("createdAt", "monthlyRent", "bedrooms");
+    private static final int MAX_PAGE_SIZE = 50;
+
     @Transactional(readOnly = true)
-    public PageResponse<PropertyResponse> list(AuthenticatedUser actor, Pageable pageable) {
-        Page<Property> page;
-        if (actor != null && actor.role() == UserRole.ADMIN) {
-            page = propertyRepository.findAll(pageable);
-        } else if (actor != null && actor.role() == UserRole.OWNER) {
-            page = propertyRepository.findByOwnerId(actor.id(), pageable);
-        } else {
-            page = propertyRepository.findByStatus(PropertyStatus.PUBLISHED, pageable);
+    public PageResponse<PropertyResponse> list(
+            AuthenticatedUser actor,
+            PropertySearchCriteria criteria,
+            Pageable pageable) {
+        if (criteria != null
+                && criteria.minRent() != null
+                && criteria.maxRent() != null
+                && criteria.minRent().compareTo(criteria.maxRent()) > 0) {
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
+                    "INVALID_FILTER",
+                    "minRent cannot be greater than maxRent");
         }
+
+        Pageable safePageable = sanitizePageable(pageable);
+        Specification<Property> spec;
+        if (actor != null && actor.role() == UserRole.ADMIN) {
+            spec = PropertySpecifications.matching(criteria, null, null);
+        } else if (actor != null && actor.role() == UserRole.OWNER) {
+            spec = PropertySpecifications.matching(criteria, null, actor.id());
+        } else {
+            spec = PropertySpecifications.matching(criteria, PropertyStatus.PUBLISHED, null);
+        }
+
+        Page<Property> page = propertyRepository.findAll(spec, safePageable);
         return PageResponse.from(page.map(this::toResponse));
+    }
+
+    private Pageable sanitizePageable(Pageable pageable) {
+        int size = Math.min(Math.max(pageable.getPageSize(), 1), MAX_PAGE_SIZE);
+        Sort safeSort = Sort.unsorted();
+        for (Sort.Order order : pageable.getSort()) {
+            if (ALLOWED_SORT_FIELDS.contains(order.getProperty())) {
+                safeSort = safeSort.and(Sort.by(order));
+            }
+        }
+        if (safeSort.isUnsorted()) {
+            safeSort = Sort.by(Sort.Direction.DESC, "createdAt");
+        }
+        return PageRequest.of(Math.max(pageable.getPageNumber(), 0), size, safeSort);
     }
 
     @Transactional(readOnly = true)

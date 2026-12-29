@@ -3,6 +3,7 @@ package com.rento.property;
 import com.rento.api.PageResponse;
 import com.rento.auth.AuthenticatedUser;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -41,8 +42,14 @@ public class PropertyController {
     @GetMapping
     public PageResponse<PropertyResponse> list(
             @AuthenticationPrincipal AuthenticatedUser actor,
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) PropertyType type,
+            @RequestParam(required = false) Integer bedrooms,
+            @RequestParam(required = false) BigDecimal minRent,
+            @RequestParam(required = false) BigDecimal maxRent,
             @PageableDefault(size = 20) Pageable pageable) {
-        return propertyService.list(actor, pageable);
+        PropertySearchCriteria criteria = new PropertySearchCriteria(city, type, bedrooms, minRent, maxRent);
+        return propertyService.list(actor, criteria, pageable);
     }
 
     @GetMapping("/{id}")
