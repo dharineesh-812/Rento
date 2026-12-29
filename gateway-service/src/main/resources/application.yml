@@ -1,0 +1,45 @@
+server:
+  port: ${GATEWAY_PORT:8080}
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - ${FRONTEND_ORIGIN:http://localhost:5173}
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Content-Type
+              - Authorization
+              - X-CSRF-TOKEN
+              - X-Correlation-Id
+              - Idempotency-Key
+            allowCredentials: true
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://127.0.0.1:8081}
+          predicates:
+            - Path=/api/v1/auth/**,/api/v1/users/**,/api/v1/admin/users/**,/api/v1/admin/verifications/**
+        - id: core-service
+          uri: ${CORE_SERVICE_URL:http://127.0.0.1:8082}
+          predicates:
+            - Path=/api/v1/categories/**,/api/v1/assets/**,/api/v1/quotes/**,/api/v1/bookings/**,/api/v1/rentals/**,/api/v1/messages/**,/api/v1/reviews/**,/api/v1/disputes/**,/api/v1/admin/categories/**,/api/v1/admin/assets/**,/api/v1/admin/disputes/**,/api/v1/dashboards/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
