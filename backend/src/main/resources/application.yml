@@ -20,6 +20,10 @@ spring:
     locations: classpath:db/migration
   jackson:
     time-zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 7MB
 
 server:
   port: ${SERVER_PORT:8080}
@@ -39,6 +43,10 @@ rento:
     name: ${ADMIN_NAME:}
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
+  uploads:
+    dir: ${UPLOAD_DIR:./uploads}
+    max-file-bytes: ${UPLOAD_MAX_FILE_BYTES:5242880}
+    max-images-per-property: ${UPLOAD_MAX_IMAGES_PER_PROPERTY:8}
 
 springdoc:
   api-docs:
