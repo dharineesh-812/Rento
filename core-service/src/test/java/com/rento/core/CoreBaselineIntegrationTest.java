@@ -37,7 +37,7 @@ class CoreBaselineIntegrationTest {
     @Test
     void baselineMigrationAndHealthEndpointPass() throws Exception {
         assertThat(flyway.info().current()).isNotNull();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("3");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("4");
 
         mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())

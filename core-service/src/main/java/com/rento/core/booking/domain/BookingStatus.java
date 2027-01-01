@@ -1,0 +1,17 @@
+package com.rento.core.booking.domain;
+
+public enum BookingStatus {
+    REQUESTED,
+    APPROVED_PENDING_PAYMENT,
+    REJECTED,
+    EXPIRED,
+    CANCELLED,
+    CONFIRMED,
+    HANDOVER_PENDING,
+    ACTIVE,
+    RETURN_REQUESTED,
+    INSPECTION_PENDING,
+    DISPUTED,
+    SETTLEMENT_PENDING,
+    COMPLETED
+}
