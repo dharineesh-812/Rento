@@ -34,6 +34,10 @@ spring:
           uri: ${CORE_SERVICE_URL:http://127.0.0.1:8082}
           predicates:
             - Path=/api/v1/categories/**,/api/v1/assets/**,/api/v1/quotes/**,/api/v1/bookings/**,/api/v1/rentals/**,/api/v1/messages/**,/api/v1/reviews/**,/api/v1/disputes/**,/api/v1/admin/categories/**,/api/v1/admin/assets/**,/api/v1/admin/disputes/**,/api/v1/dashboards/**
+        - id: payment-service
+          uri: ${PAYMENT_SERVICE_URL:http://127.0.0.1:8083}
+          predicates:
+            - Path=/api/v1/payments/**,/api/v1/admin/payments/**,/api/v1/earnings/**
 
 management:
   endpoints:
