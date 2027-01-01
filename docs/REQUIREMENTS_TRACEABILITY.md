@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | R01 | Identity, RS256 auth, rotating refresh cookie, CSRF, profile, synthetic owner verification | `auth-service` | T01, T02 | 2 | **Passed** (`IdentityIntegrationTest` 2/2, `AuthBaselineIntegrationTest` 1/1) |
 | R02 | Dynamic catalogue, typed attributes (EAV), multi-category assets, image validation, moderation | `core-service` | T03, T04, T24 | 3 | **Passed** (`CatalogueIntegrationTest` 2/2, `CoreBaselineIntegrationTest` 1/1) |
-| R03 | Search, filters (unit-safe rates), availability calendar, `saved_assets` favourites | `core-service` | T05 | 4 | Not started |
+| R03 | Search, filters (unit-safe rates), availability calendar, `saved_assets` favourites | `core-service` | T05 | 4 | **Passed** (`SearchIntegrationTest` 1/1, `CoreBaselineIntegrationTest` 1/1) |
 | R04 | Immutable versioned pricing rules, quote engine, concurrency-safe holds & booking approval | `core-service` | T06, T07, T08 | 5 | Not started |
 | R05 | Payment adapter (mock/Razorpay test), webhook verification, idempotency, refunds, reconciliation | `payment-service` | T09, T10 | 6 | Not started |
 | R06 | Handover OTP, immutable usage readings, extensions, return inspection | `core-service` | T11, T12, T13 | 7 | Not started |

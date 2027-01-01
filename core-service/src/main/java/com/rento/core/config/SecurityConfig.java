@@ -44,6 +44,7 @@ public class SecurityConfig {
                                 "/api/v1/categories",
                                 "/api/v1/categories/*",
                                 "/api/v1/assets",
+                                "/api/v1/assets/*/availability",
                                 "/api/v1/assets/*/images/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/assets/mine", "/api/v1/assets/favorites")
                         .authenticated()
