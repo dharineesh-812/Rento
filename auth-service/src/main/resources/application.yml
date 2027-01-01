@@ -36,3 +36,28 @@ management:
 springdoc:
   api-docs:
     path: /api/v1/auth/api-docs
+
+rento:
+  auth:
+    issuer: ${JWT_ISSUER:rento-auth}
+    audience: ${JWT_AUDIENCE:rento-api}
+    private-key-path: ${JWT_PRIVATE_KEY_PATH:}
+    public-key-path: ${JWT_PUBLIC_KEY_PATH:}
+    access-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:600}
+    refresh-expiration-days: ${JWT_REFRESH_EXPIRATION_DAYS:7}
+    refresh-cookie-name: ${JWT_REFRESH_COOKIE_NAME:rento_refresh}
+    csrf-cookie-name: ${CSRF_COOKIE_NAME:XSRF-TOKEN}
+    cookie-secure: ${COOKIE_SECURE:false}
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+    login-max-attempts: ${LOGIN_RATE_LIMIT_MAX_ATTEMPTS:5}
+    login-window-seconds: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:60}
+    reset-token-minutes: ${PASSWORD_RESET_TOKEN_MINUTES:20}
+  internal:
+    core-secret: ${INTERNAL_SERVICE_SECRET_CORE:}
+    payment-secret: ${INTERNAL_SERVICE_SECRET_PAYMENT:}
+    notification-secret: ${INTERNAL_SERVICE_SECRET_NOTIFICATION:}
+  seed:
+    enabled: ${APP_DEV_SEED:false}
+    admin-email: ${ADMIN_EMAIL:}
+    admin-name: ${ADMIN_NAME:Rento Admin}
+    admin-password: ${ADMIN_PASSWORD:}

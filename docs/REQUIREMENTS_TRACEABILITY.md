@@ -2,7 +2,7 @@
 
 | Req ID | Description | Owning Service(s) | Acceptance Tests | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| R01 | Identity, RS256 auth, rotating refresh cookie, CSRF, profile, synthetic owner verification | `auth-service` | T01, T02 | 2 | Not started (old v1 monolith superseded) |
+| R01 | Identity, RS256 auth, rotating refresh cookie, CSRF, profile, synthetic owner verification | `auth-service` | T01, T02 | 2 | **Passed** (`IdentityIntegrationTest` 2/2, `AuthBaselineIntegrationTest` 1/1) |
 | R02 | Dynamic catalogue, typed attributes (EAV), multi-category assets, MinIO images, moderation | `core-service` | T03, T04, T24 | 3 | Not started |
 | R03 | Search, filters (unit-safe rates), availability calendar, `saved_assets` favourites | `core-service` | T05 | 4 | Not started |
 | R04 | Immutable versioned pricing rules, quote engine, concurrency-safe holds & booking approval | `core-service` | T06, T07, T08 | 5 | Not started |
