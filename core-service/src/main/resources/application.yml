@@ -23,6 +23,10 @@ spring:
     locations: classpath:db/migration
   jackson:
     time-zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 7MB
 
 management:
   endpoints:
@@ -36,3 +40,13 @@ management:
 springdoc:
   api-docs:
     path: /api/v1/core/api-docs
+
+rento:
+  auth:
+    issuer: ${JWT_ISSUER:rento-auth}
+    audience: ${JWT_AUDIENCE:rento-api}
+    public-key-path: ${JWT_PUBLIC_KEY_PATH:}
+  uploads:
+    dir: ${UPLOAD_DIR:./uploads}
+    max-file-bytes: ${UPLOAD_MAX_FILE_BYTES:5242880}
+    max-images-per-asset: ${UPLOAD_MAX_IMAGES_PER_ASSET:8}
