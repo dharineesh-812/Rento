@@ -133,7 +133,12 @@ public class Booking {
     public void setStatus(BookingStatus status) { this.status = status; }
     public Instant getStartAt() { return startAt; }
     public Instant getEndAt() { return endAt; }
+    public void setEndAt(Instant endAt) { this.endAt = endAt; }
     public Instant getOriginalEndAt() { return originalEndAt; }
+    public Instant getActualHandoverAt() { return actualHandoverAt; }
+    public void setActualHandoverAt(Instant actualHandoverAt) { this.actualHandoverAt = actualHandoverAt; }
+    public Instant getActualReturnAt() { return actualReturnAt; }
+    public void setActualReturnAt(Instant actualReturnAt) { this.actualReturnAt = actualReturnAt; }
     public Instant getHoldUntil() { return holdUntil; }
     public void setHoldUntil(Instant holdUntil) { this.holdUntil = holdUntil; }
     public String getPricingSnapshot() { return pricingSnapshot; }

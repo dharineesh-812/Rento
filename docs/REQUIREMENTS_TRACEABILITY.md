@@ -7,7 +7,7 @@
 | R03 | Search, filters (unit-safe rates), availability calendar, `saved_assets` favourites | `core-service` | T05 | 4 | **Passed** (`SearchIntegrationTest` 1/1, `CoreBaselineIntegrationTest` 1/1) |
 | R04 | Immutable versioned pricing rules, quote engine, concurrency-safe holds & booking approval | `core-service` | T06, T07, T08 | 5 | **Passed** (`PriceCalculatorUnitTest` 4/4, `BookingIntegrationTest` 2/2) |
 | R05 | Payment adapter (mock/Razorpay test), webhook verification, idempotency, refunds, reconciliation | `payment-service` | T09, T10 | 6 | **Passed** (`PaymentIntegrationTest` 1/1 — T09 & T10) |
-| R06 | Handover OTP, immutable usage readings, extensions, return inspection | `core-service` | T11, T12, T13 | 7 | Not started |
+| R06 | Handover OTP, immutable usage readings, extensions, return inspection | `core-service` | T11, T12, T13 | 7 | **Passed** (`RentalExecutionIntegrationTest` 1/1 — T11, T12, T13) |
 | R07 | Double-entry demo ledger, settlements, disputes, cancellation policy, reviews | `core-service`, `payment-service` | T14, T15, T16, T17 | 8 | Not started |
 | R08 | In-booking messaging, RabbitMQ notification worker, Mailpit email, real analytics | `core-service`, `notification-service` | T18, T19 | 9 | Not started |
 | R09 | Accessible responsive React JSX frontend, admin tooling (5 widths) | `frontend` (Member B) | T20 | 10 | Not started |
